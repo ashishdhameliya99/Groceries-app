@@ -8,9 +8,9 @@ import { useState } from 'react';
 const AllProduct = () => {
   const route = useRoute();
   const [search, searchText] = useState('');
-  const { data } = route?.params;
+  const { data } = route?.params as { data: any };
 
-  const matchSearch = data.filter(item => {
+  const matchSearch = data.filter((item: any) => {
     return (
       item.itemName?.toLowerCase().includes(search.toLowerCase()) ||
       item.restaurantName?.toLowerCase().includes(search.toLowerCase())
@@ -27,7 +27,7 @@ const AllProduct = () => {
       <SearchBar searchText={search} setSearchText={searchText} />
       <FlatList
         data={matchSearch}
-        renderItem={({ item }) => <ProductCard item={item} />}
+        renderItem={({ item }) => <ProductCard item={item} type="vertical" />}
         numColumns={2}
         showsVerticalScrollIndicator={false}
         columnWrapperStyle={{ gap: RWidth(16), marginBottom: RWidth(16) }}

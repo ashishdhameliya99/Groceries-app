@@ -15,9 +15,10 @@ interface cartProps {
   onPress: () => void;
   disabled: boolean;
 }
+
 const Cart: React.FC<cartProps> = ({ onQuantityChange }) => {
   const route = useRoute();
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const { data } = route.params as { data: any };
   const [totalPrice, setTotalPrice] = useState(data.itemPrice);
   const [quantity, setQuantity] = useState(1);
@@ -57,7 +58,7 @@ const Cart: React.FC<cartProps> = ({ onQuantityChange }) => {
           </View>
         </View>
         <View style={styles.priceContainer}>
-          <TouchableOpacity onPress={handleMinus} disable={quantity === 1}>
+          <TouchableOpacity onPress={handleMinus} disabled={quantity === 1}>
             <Image source={icon.minus} style={styles.icon} />
           </TouchableOpacity>
           <Text>{quantity}</Text>
