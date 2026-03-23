@@ -36,7 +36,7 @@ const FilterModal = ({ visible, setVisible, onApply }) => {
         );
         setProduct(response.data);
       } catch (error) {
-        console.log('API Error:', error);
+        console.error('API error', error);
       }
     };
     fetchProduct();
