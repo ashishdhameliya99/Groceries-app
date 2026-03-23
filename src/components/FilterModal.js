@@ -13,23 +13,19 @@ import {
 import fontFamilies from '../fonts/font';
 import { RFont, RHeight, RWidth } from '../constants/responsiveUI';
 
-type ProductItem = {
-  restaurantName: string;
-  name: string;
-};
+// type ProductItem = {
+//   id: string;
+//   restaurantName: string;
+// };
 
-interface FilterModalProps {
-  item: ProductItem;
-  visible: boolean;
-  setVisible: (visible: boolean) => void;
-  onApply: () => void;
-}
-const FilterModal: React.FC<FilterModalProps> = ({
-  visible,
-  setVisible,
-  onApply,
-}) => {
-  const [selected, setSelected] = useState<ProductItem[]>([]);
+// interface FilterModalProps {
+//   visible: boolean;
+//   setVisible: (visible: boolean) => void;
+//   onApply: (selectedRestaurants: string[]) => void;
+// }
+
+const FilterModal = ({ visible, setVisible, onApply }) => {
+  const [selected, setSelected] = useState([]);
   const [product, setProduct] = useState([]);
 
   useEffect(() => {
@@ -60,7 +56,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
     name,
   }));
 
-  const toggleSelection = (name: string) => {
+  const toggleSelection = name => {
     if (selected.includes(name)) {
       setSelected(selected.filter(item => item !== name));
     } else {
