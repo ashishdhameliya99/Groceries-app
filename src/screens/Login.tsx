@@ -13,7 +13,7 @@ import ButtonIcon from '../components/ButtonIcon';
 import { RFont, RHeight, RWidth } from '../constants/responsiveUI';
 
 const Login = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

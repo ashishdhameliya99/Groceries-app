@@ -5,7 +5,7 @@ import fontFamilies from '../fonts/font';
 import { string } from '../constants/string';
 import { useNavigation } from '@react-navigation/native';
 const OnBoarding = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   return (
     <View style={styles.container}>
       <Image source={image.firstImage} style={styles.image} />

@@ -21,14 +21,26 @@ import { useNavigation } from '@react-navigation/native';
 import { icon } from '../assets/icon/icon';
 import { RFont, RHeight, RWidth } from '../constants/responsiveUI';
 
-const Home = () => {
-  const navigation = useNavigation();
+type ProductItem = {
+  id: number;
+  imageUrl: string;
+  itemName: string;
+  itemPrice: string;
+  restaurantName: string;
+};
+interface RestaurantType {}
+interface homeProps {
+  item: ProductItem;
+  itemName: string;
+}
+const Home: React.FC<homeProps> = () => {
+  const navigation = useNavigation<any>();
 
-  const [product, setProduct] = useState([]);
+  const [product, setProduct] = useState<ProductItem[]>([]);
   const [search, setSearch] = useState('');
   const [visible, setVisible] = useState(false);
-  const [selectedRestaurant, setSelectedRestaurant] = useState();
-
+  const [selectedRestaurant, setSelectedRestaurant] =
+    useState<RestaurantType | null>(null);
   const filteredData = product?.filter(item => {
     const matchSearch =
       item.itemName?.toLowerCase().includes(search.toLowerCase()) ||

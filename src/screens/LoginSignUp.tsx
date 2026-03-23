@@ -9,7 +9,7 @@ import fontFamilies from '../fonts/font';
 import PrimaryButton from '../components/PrimaryButton';
 import { useNavigation } from '@react-navigation/native';
 const LoginSignUp = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>

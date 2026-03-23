@@ -7,8 +7,8 @@ import { icon } from '../assets/icon/icon';
 
 const Details = () => {
   const route = useRoute();
-  const { product } = route.params;
-  const navigation = useNavigation();
+  const { product } = route.params as { product: any };
+  const navigation = useNavigation<any>();
   console.log('data===', product);
   return (
     <View style={styles.container}>
@@ -20,7 +20,7 @@ const Details = () => {
         </View>
         <Image source={{ uri: product.imageUrl }} style={styles.image} />
         <View style={styles.detailContainer}>
-          <View style={styles.timeDirection}>
+          <View style={styles.timeContainer}>
             <View style={styles.timeRow}>
               <Image source={icon.whatch} />
               <Text style={styles.subTitle}>Open today</Text>
@@ -108,6 +108,7 @@ const styles = StyleSheet.create({
     fontSize: RFont(16),
     fontFamily: fontFamilies.poppins.medium,
   },
+  timeContainer: {},
   itemDescription: {
     marginTop: RHeight(10),
     color: '#838383',

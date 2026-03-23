@@ -4,12 +4,12 @@ import fontFamilies from '../fonts/font';
 
 interface buttonIconProps {
   text: string;
-  source: string;
+  iconSource: any;
 }
 const ButtonIcon: React.FC<buttonIconProps> = ({ text, iconSource }) => {
   return (
     <TouchableOpacity style={styles.iconContainer}>
-      <Image source={iconSource} style={styles.icon} />
+      <Image source={iconSource} />
       <Text style={styles.text}>{text}</Text>
     </TouchableOpacity>
   );

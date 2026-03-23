@@ -9,7 +9,7 @@ const AllProduct = () => {
   const route = useRoute();
   const [search, searchText] = useState('');
   const { data } = route?.params;
-  console.log('data===', data);
+
   const matchSearch = data.filter(item => {
     return (
       item.itemName?.toLowerCase().includes(search.toLowerCase()) ||

@@ -10,7 +10,12 @@ import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import fontFamilies from '../fonts/font';
 
-const Register = () => {
+interface registerProps {
+  email?: string[];
+  password: string;
+  confirmPassword: string;
+}
+const Register: React.FC<registerProps> = () => {
   const navigation = useNavigation();
 
   const [email, setEmail] = useState('');

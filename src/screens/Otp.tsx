@@ -8,8 +8,13 @@ import fontFamilies from '../fonts/font';
 import Button from '../components/Button';
 import { useNavigation } from '@react-navigation/native';
 
-const Otp = () => {
-  const navigation = useNavigation();
+interface otpProp {
+  numberOfDigit: number;
+  focusColor: string;
+  theme: string;
+}
+const Otp: React.FC<otpProp> = () => {
+  const navigation = useNavigation<any>();
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>

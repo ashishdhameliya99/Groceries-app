@@ -3,21 +3,27 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { RFont, RHeight, RWidth } from '../constants/responsiveUI';
 import fontFamilies from '../fonts/font';
 import { icon } from '../assets/icon/icon';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { string } from '../constants/string';
 import Button from '../components/Button';
 import PrimaryButton from '../components/PrimaryButton';
-const Cart = ({ onQuantityChange }) => {
+
+interface cartProps {
+  quantity: number;
+  setQuantity: (q: number) => void;
+  onQuantityChange?: (newQty: number) => void;
+  onPress: () => void;
+  disabled: boolean;
+}
+const Cart: React.FC<cartProps> = ({ onQuantityChange }) => {
   const route = useRoute();
-  const { data } = route.params;
   const navigation = useNavigation();
-  const [quantity, setQuantity] = useState(1);
+  const { data } = route.params as { data: any };
   const [totalPrice, setTotalPrice] = useState(data.itemPrice);
+  const [quantity, setQuantity] = useState(1);
   const deliveryFee = 50;
   const discount = 5.5;
-  const FinalPrice = totalPrice - deliveryFee + discount;
-  console.log(FinalPrice);
-  console.log('Price:', data.itemPrice);
+
   useEffect(() => {
     setTotalPrice(
       (quantity * data.itemPrice + deliveryFee - discount).toFixed(2),
@@ -68,39 +74,37 @@ const Cart = ({ onQuantityChange }) => {
         <Text style={styles.addFoodText}>Add Food</Text>
       </TouchableOpacity>
       <View style={styles.line} />
-      <View style={styles.priceMenuContainer}>
-        <Text style={styles.titleBil}>{string.card.title}</Text>
-        <View style={styles.promoCode}>
-          <Image source={icon.code} />
-          <Text style={styles.promoTitle}>{string.card.promoCode}</Text>
-          <TouchableOpacity>
-            <Image source={icon.rightIcon} />
-          </TouchableOpacity>
-        </View>
-        <View style={styles.priceRow}>
-          <Text style={styles.text}>{string.card.subTotal}</Text>
-          <Text>{totalPrice}</Text>
-        </View>
-        <View style={styles.priceRow}>
-          <Text style={styles.text}>{string.card.discount}</Text>
-          <Text>-{discount}</Text>
-        </View>
-        <View style={styles.priceRow}>
-          <Text style={styles.text}>{string.card.delivery}</Text>
-          <Text>{deliveryFee}</Text>
-        </View>
-        <View style={styles.dashedLine} />
-        <View style={styles.priceRow}>
-          <Text style={styles.textFinal}>{string.card.total}</Text>
-          <Text style={styles.finalPrice}>{totalPrice}</Text>
-        </View>
-        <View style={styles.btnRow}>
-          <Button
-            text={'Add item'}
-            onPress={() => navigation.popTo('Homepage')}
-          />
-          <PrimaryButton text={'Checkout'} />
-        </View>
+      <Text style={styles.titleBil}>{string.card.title}</Text>
+      <View style={styles.promoCode}>
+        <Image source={icon.code} />
+        <Text style={styles.promoTitle}>{string.card.promoCode}</Text>
+        <TouchableOpacity>
+          <Image source={icon.rightIcon} />
+        </TouchableOpacity>
+      </View>
+      <View style={styles.priceRow}>
+        <Text style={styles.text}>{string.card.subTotal}</Text>
+        <Text>{totalPrice}</Text>
+      </View>
+      <View style={styles.priceRow}>
+        <Text style={styles.text}>{string.card.discount}</Text>
+        <Text>-{discount}</Text>
+      </View>
+      <View style={styles.priceRow}>
+        <Text style={styles.text}>{string.card.delivery}</Text>
+        <Text>{deliveryFee}</Text>
+      </View>
+      <View style={styles.dashedLine} />
+      <View style={styles.priceRow}>
+        <Text style={styles.textFinal}>{string.card.total}</Text>
+        <Text style={styles.finalPrice}>{totalPrice}</Text>
+      </View>
+      <View style={styles.btnRow}>
+        <Button
+          text={'Add item'}
+          onPress={() => navigation.popTo('Homepage')}
+        />
+        <PrimaryButton text={'Checkout'} />
       </View>
     </View>
   );

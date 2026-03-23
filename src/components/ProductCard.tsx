@@ -14,6 +14,7 @@ type Props = {
   item: ProductItem;
   type: 'horizontal' | 'vertical';
 };
+
 const ProductCard: React.FC<Props> = ({ item, type }) => {
   const navigation = useNavigation<any>();
   return (
