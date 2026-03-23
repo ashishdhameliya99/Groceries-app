@@ -13,20 +13,25 @@ import {
 import fontFamilies from '../fonts/font';
 import { RFont, RHeight, RWidth } from '../constants/responsiveUI';
 
-// type ProductItem = {
-//   id: string;
-//   restaurantName: string;
-// };
+type ProductItem = {
+  id: string;
+  restaurantName: string;
+};
 
-// interface FilterModalProps {
-//   visible: boolean;
-//   setVisible: (visible: boolean) => void;
-//   onApply: (selectedRestaurants: string[]) => void;
-// }
+interface FilterModalProps {
+  visible: boolean;
+  item: ProductItem;
+  setVisible: (visible: boolean) => void;
+  onApply: (selectedRestaurants: string[]) => void;
+}
 
-const FilterModal = ({ visible, setVisible, onApply }) => {
-  const [selected, setSelected] = useState([]);
-  const [product, setProduct] = useState([]);
+const FilterModal: React.FC<FilterModalProps> = ({
+  visible,
+  setVisible,
+  onApply,
+}) => {
+  const [selected, setSelected] = useState<ProductItem[]>([]);
+  const [product, setProduct] = useState<ProductItem[]>([]);
 
   useEffect(() => {
     const fetchProduct = async () => {

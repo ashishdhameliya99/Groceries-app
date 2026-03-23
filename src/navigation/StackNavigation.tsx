@@ -10,18 +10,32 @@ import Login from '../screens/Login';
 import Forgot from '../screens/Forgot';
 import Register from '../screens/Register';
 import Otp from '../screens/Otp';
-import { icon } from '../assets/icon/icon';
-import { RFont, RWidth } from '../constants/responsiveUI';
 import Home from '../screens/Home';
 import Details from '../screens/Details';
 import AllProduct from '../screens/AllProduct';
 import Cart from '../screens/Cart';
-const Stack = createStackNavigator();
 
-const StackNavigation = () => {
+import { icon } from '../assets/icon/icon';
+import { RFont, RWidth } from '../constants/responsiveUI';
+
+export type RootStackParamList = {
+  OnBoarding: undefined;
+  LoginSignUp: undefined;
+  Login: undefined;
+  'Forgot Password': undefined;
+  'Sign Up': undefined;
+  'Verify OTP': undefined;
+  Details: undefined;
+  'All Product': undefined;
+  Cart: undefined;
+  Homepage: undefined;
+};
+
+const Stack = createStackNavigator<RootStackParamList>();
+
+const StackNavigation: React.FC = () => {
   return (
     <NavigationContainer>
-      {/* <StatusBar barStyle={'light-content'} /> */}
       <Stack.Navigator
         screenOptions={({ navigation }) => ({
           headerStyle: {
@@ -30,13 +44,13 @@ const StackNavigation = () => {
           headerTitleStyle: {
             fontSize: RFont(20),
           },
-
           headerTintColor: '#ffffff',
+
+          // :white_check_mark: Back button
           // eslint-disable-next-line react/no-unstable-nested-components
           headerLeft: () => (
             <TouchableOpacity
               onPress={() => navigation.goBack()}
-              // eslint-disable-next-line react-native/no-inline-styles
               style={{ marginLeft: 15 }}
             >
               <Image source={icon.back} style={styles.icon} />
@@ -57,11 +71,8 @@ const StackNavigation = () => {
         />
 
         <Stack.Screen name="Login" component={Login} />
-
         <Stack.Screen name="Forgot Password" component={Forgot} />
-
         <Stack.Screen name="Sign Up" component={Register} />
-
         <Stack.Screen name="Verify OTP" component={Otp} />
         <Stack.Screen name="Details" component={Details} />
         <Stack.Screen name="All Product" component={AllProduct} />
@@ -72,13 +83,13 @@ const StackNavigation = () => {
           component={Home}
           options={{
             // eslint-disable-next-line react/no-unstable-nested-components
-            headerLeft: ({ navigation }) => (
+            headerLeft: () => (
               <TouchableOpacity>
                 <Image source={icon.menu} style={styles.homeIcon} />
               </TouchableOpacity>
             ),
             // eslint-disable-next-line react/no-unstable-nested-components
-            headerRight: ({ navigation }) => (
+            headerRight: () => (
               <TouchableOpacity>
                 <Image
                   source={icon.notification}
@@ -92,6 +103,7 @@ const StackNavigation = () => {
     </NavigationContainer>
   );
 };
+
 const styles = StyleSheet.create({
   homeIcon: {
     width: RWidth(25),
@@ -103,4 +115,5 @@ const styles = StyleSheet.create({
     height: RWidth(25),
   },
 });
+
 export default StackNavigation;
