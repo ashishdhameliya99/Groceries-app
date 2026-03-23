@@ -30,7 +30,7 @@ export const string = {
     titleText: 'Verify OTP',
   },
   searchBar: {
-    placeholder: 'What do you want to eat?',
+    placeholder: 'What do you want to eat???????',
   },
   home: {
     title: 'Today New Arivable',
